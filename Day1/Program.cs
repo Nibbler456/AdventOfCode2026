@@ -13,7 +13,7 @@ foreach (var line in File.ReadAllLines(filePath))
 var countOfIds = inputData.GroupBy(id => id)
     .Select(g => new {Item = g.Key, Count = g.Count()})
     .ToDictionary(id => id.Item, id => id.Count)
-    .OrderByDescending(id => id.Value)
+    .OrderBy(id => id.Value)
     .Take(3);
 
 
