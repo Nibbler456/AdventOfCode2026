@@ -1,49 +1,31 @@
-﻿using System.Runtime.InteropServices.JavaScript;
+﻿
+// var inputTestData = new List<int> {57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76};
 
-var inputTestData = new List<int> {57,
-    57,
-    55,
-    57,
-    76,
-    78,
-    57,
-    45,
-    43,
-    78,
-    43,
-    76,
-    43,
-    78,
-    57,
-    45,
-    57,
-    76,
-    43,
-    43,
-    76};
+var inputData = new List<int>();
 
-var orderedInput = inputTestData.Order().ToArray();
+var filePath = @"C:\Users\nbitt\Repos\AdventOfCode2026\Day1\inputData.txt";
 
-var distinctIds = orderedInput.Distinct().ToArray();
-var countOfIds = new List<List<int>>();
-
-countOfIds.Add(new List<int>());
-countOfIds.Add(new List<int>());
-
-foreach (var distinct in distinctIds)
+foreach (var line in File.ReadAllLines(filePath))
 {
-    countOfIds[0].Add(distinct);
+    inputData.Add(Convert.ToInt32(line));
 }
 
-for (var i = 0; i < distinctIds.Length; i++)
+var countOfIds = inputData.GroupBy(id => id)
+    .Select(g => new {Item = g.Key, Count = g.Count()})
+    .ToDictionary(id => id.Item, id => id.Count)
+    .OrderByDescending(id => id.Value)
+    .Take(3);
+
+
+var keyValuePairs = countOfIds.ToList();
+
+foreach (var id in keyValuePairs)
 {
-    var countOfId = orderedInput.Count(id => id == distinctIds[i]);
-    countOfIds[1].Add(countOfId);
+    Console.WriteLine($"{id.Key}, {id.Value}");
+    
 }
 
-var orderedCountOfIds = countOfIds[1].OrderDescending().ToList();
 
-for (var i = 0; i < countOfIds[0].Count; i++)
-{
-    Console.WriteLine($"{orderedCountOfIds[0][i]}, {countOfIds[1][i]}");
-}
+var result = keyValuePairs[0].Key * keyValuePairs[1].Key * keyValuePairs[2].Key;
+
+Console.WriteLine(result);
