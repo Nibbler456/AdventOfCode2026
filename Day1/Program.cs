@@ -12,20 +12,15 @@ foreach (var line in File.ReadAllLines(filePath))
 
 var countOfIds = inputData.GroupBy(id => id)
     .Select(g => new {Item = g.Key, Count = g.Count()})
-    .ToDictionary(id => id.Item, id => id.Count)
-    .OrderBy(id => id.Value)
-    .Take(3);
+    .OrderBy(id => id.Count)
+    .Take(3)
+    .ToList();
 
-
-var keyValuePairs = countOfIds.ToList();
-
-foreach (var id in keyValuePairs)
+foreach (var id in countOfIds)
 {
-    Console.WriteLine($"{id.Key}, {id.Value}");
-    
+    Console.WriteLine($"ID: {id.Item}, Count: {id.Count}");
 }
 
+var result = countOfIds[0].Item * countOfIds[1].Item * countOfIds[2].Item;
 
-var result = keyValuePairs[0].Key * keyValuePairs[1].Key * keyValuePairs[2].Key;
-
-Console.WriteLine(result);
+Console.WriteLine($"Multiplication of the three least occuring IDs: {result}");
